@@ -42,6 +42,12 @@ see the [triad overview](https://github.com/Agentic-Operation/agent-standard-doc
 See [docs/guides/quickstart-publish-a-card.md](docs/guides/quickstart-publish-a-card.md) and the
 [03-source-and-discover](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/03-source-and-discover.md) one-pager in agent-standard-docs.
 
+## Trust model alignment
+
+Trust in Agentic Operations is a contextual, time-bounded, evidence-dependent and revocable decision — not a permanent property of an agent. This repository implements the **Identity and Provenance** aspect of the [Agentic Operations Trust Model](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md): the Agent Card is the verifiable identity surface — provider, version, CID, `integrity_wrapper`, `modelGovernance` — that makes discovery and integrity verification possible. A card establishes who an agent claims to be and what it declares; it is not an authorization grant. Binding invariant: **Explicit Accountability** — every claim is joinable and verifiable across the triad.
+
+Org-level definition: the [trust model section of the organization profile](https://github.com/Agentic-Operation#the-agentic-operations-trust-model) · [AO-TM-001](https://github.com/Agentic-Operation/.github/blob/main/docs/assurance/AO-TM-001-agentic-operations-trust-model.md).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Branch convention `vibe/<slug>-5a1ad6`, draft PRs.
