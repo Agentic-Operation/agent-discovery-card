@@ -20,11 +20,31 @@
   "documentationUrl": "https://example.com/docs/loyalty-management-agent",
   "classification": {
     "autonomy_level": "L3",
+    "autonomy_assessment": {
+      "aocl_level": "L3",
+      "vectors": {
+        "goal_decisioning": "L3",
+        "data_veracity": "L3",
+        "feedback_intelligence": "L2"
+      },
+      "interaction_model": "HOTL",
+      "assessment_ref": "https://grc.example.com/aocl/assessments/loyalty-management-agent-v1",
+      "catalog_ref": {
+        "catalog": "aocl",
+        "pinned_version": "0.1.0",
+        "entity_id": "dea:autonomy-assessment-loyalty-management-agent-v1",
+        "lifecycle_status": "draft",
+        "role": "assessment"
+      }
+    },
     "agency_class": "Agentic AI",
     "intelligence_class": "Utility-Based Learning",
     "automation_role": "Worker Agent",
     "mobility": "Cross-Environment",
-    "oda_relationship": "ODA-Adjacent"
+    "component_relationship": "component-adjacent",
+    "executing_component_refs": [
+      "dea:information-system-component-customer-relationship-management-crm-system"
+    ]
   },
   "capabilities": {
     "streaming": true,
@@ -41,16 +61,16 @@
   },
   "extensions": [
     {
-      "uri": "https://github.com/tmforum-agents/extensions/skill-discovery/v1",
+      "uri": "https://github.com/Agentic-Operation/.github/extensions/skill-discovery/v1",
       "required": false,
       "params": {
         "skillDiscovery": true,
         "discoveryEndpoint": "https://agents.example.com/skills",
-        "discoveryProtocol": "Spec-443 \u00a74.2"
+        "discoveryProtocol": "Spec-443 §4.2"
       }
     },
     {
-      "uri": "https://github.com/tmforum-agents/extensions/environment-instances/v1",
+      "uri": "https://github.com/Agentic-Operation/.github/extensions/environment-instances/v1",
       "required": false,
       "params": {
         "environments": [
@@ -97,21 +117,21 @@
       }
     },
     {
-      "uri": "https://github.com/tmforum-agents/extensions/model-governance/v1",
+      "uri": "https://github.com/Agentic-Operation/.github/extensions/model-governance/v1",
       "required": false,
       "params": {
         "models": [
           {
             "model_id": "churn-scorer",
             "version": "2.3.1",
-            "cid": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "cid": "sha256:b4d8699cedd22d854f2c2b1858074a4984a6658edf493415dda887c8a97fb1a3",
             "risk_class": "medium",
             "authority_endpoint": "https://models.example.com/v1/models"
           },
           {
             "model_id": "offer-selector",
             "version": "1.4.2",
-            "cid": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "cid": "sha256:df383e32cfbc3ad56f9252300f8d9aefe0d204401b4a4b730444406c1b21a983",
             "risk_class": "low",
             "authority_endpoint": "https://models.example.com/v1/models"
           }
@@ -130,23 +150,43 @@
   "defaultDataContracts": [
     {
       "format": "openapi",
-      "schemaRef": "https://api.example.com/specs/tmf629-customer-v4.yaml",
-      "tmForumApiRef": "TMF629 v4 \u00a75.2",
+      "schemaRef": "https://api.example.com/specs/crm-customer-profile-v4.yaml",
+      "integration_interface_ref": "dea:integration-interface-customer-relationship-management-crm-system-customer-service-marketing-customer-profile-consolidation",
+      "catalog_ref": {
+        "catalog": "dea-catalog-integration-interfaces",
+        "pinned_version": "0.2.0",
+        "entity_id": "dea:integration-interface-customer-relationship-management-crm-system-customer-service-marketing-customer-profile-consolidation",
+        "lifecycle_status": "active",
+        "role": "interface"
+      },
       "role": "input"
     },
     {
       "format": "openapi",
-      "schemaRef": "https://api.example.com/specs/tmf678-campaign-v4.yaml",
-      "tmForumApiRef": "TMF678 v4 \u00a74.1",
+      "schemaRef": "https://api.example.com/specs/esp-campaign-send-v4.yaml",
+      "integration_interface_ref": "dea:integration-interface-email-delivery-platform-email-delivery-transactional-email",
+      "catalog_ref": {
+        "catalog": "dea-catalog-integration-interfaces",
+        "pinned_version": "0.2.0",
+        "entity_id": "dea:integration-interface-email-delivery-platform-email-delivery-transactional-email",
+        "lifecycle_status": "active",
+        "role": "interface"
+      },
       "role": "output"
     },
     {
-      "format": "tmforum-sid",
-      "schemaRef": "CustomerAccount",
+      "format": "opendea-information-model",
+      "schemaRef": "dea:information-model-customer",
       "entities": [
-        "Customer",
-        "CustomerAccount"
+        "dea:information-model-customer"
       ],
+      "catalog_ref": {
+        "catalog": "dea-catalog-information-models",
+        "pinned_version": "0.1.0",
+        "entity_id": "dea:information-model-customer",
+        "lifecycle_status": "active",
+        "role": "information"
+      },
       "role": "both"
     }
   ],
@@ -167,14 +207,14 @@
   },
   "deonticConstraints": {
     "embargoes": [
-      "auto_finalize_payment(ALL_AI)",
-      "auto_issue_high_tier_upgrade(loyalty_agent)",
-      "auto_share_pii_with_external_brand_partner(loyalty_agent)"
+      "dea:guardrail-ac-3-1-restricted-access-to-privileged-functions-xf9qb9",
+      "dea:guardrail-ac-6-least-privilege-mmduts",
+      "dea:guardrail-ac-4-8-security-and-privacy-policy-filters-xmwgsc"
     ],
     "burdens": [
-      "provide_attribution_explanation(loyalty_agent)",
-      "log_all_tier_change_evaluations(loyalty_agent)",
-      "surface_low_confidence_indicator(loyalty_agent)"
+      "dea:guardrail-au-3-1-additional-audit-information-b6dxum",
+      "dea:guardrail-au-2-event-logging-wmdus9",
+      "dea:guardrail-ac-4-1-object-security-and-privacy-attributes-4ddf8d"
     ]
   },
   "impactRadius": "medium",
@@ -186,7 +226,7 @@
   "autonomyCaseRef": "https://grc.example.com/autonomy-cases/loyalty-management-agent-v1",
   "skills": [
     {
-      "id": "TMF-OASF 3015",
+      "id": "dea:information-system-function-loyalty-lifecycle-enrolment",
       "name": "loyalty.lifecycle.enrolment",
       "description": "Progressive enrolment with consent capture",
       "tags": [
@@ -194,37 +234,53 @@
         "enrolment",
         "consent"
       ],
-      "source_taxonomy": "OASF Skill Taxonomy",
-      "bound_core_task": "Member lifecycle orchestration",
-      "bound_business_capability": "Customer Data Management",
-      "etom_process_ref": "1.1.1.2 Become Customer"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-lifecycle-enrolment",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-improve-t6uvan",
+      "bound_business_capability": "capabilities:capability-customer-management-f3n8wb",
+      "business_process_ref": "processes:process-pr-build-nygvw7"
     },
     {
-      "id": "TMF-OASF 3016",
+      "id": "dea:information-system-function-loyalty-lifecycle-tier-progression",
       "name": "loyalty.lifecycle.tier_progression",
       "description": "Tier-up evaluation and progression tracking",
       "tags": [
         "loyalty",
         "tier"
       ],
-      "source_taxonomy": "OASF Skill Taxonomy",
-      "bound_core_task": "Member lifecycle orchestration",
-      "etom_process_ref": "1.1.3.1 Manage Customer Account"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-lifecycle-tier-progression",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-improve-t6uvan"
     },
     {
-      "id": "TMF-GB1033 F-1842",
+      "id": "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case",
       "name": "redemption.multi_currency.validate",
       "description": "Real-time validation of mixed points + cash redemptions",
       "tags": [
         "loyalty",
         "redemption"
       ],
-      "source_taxonomy": "GB1033 Functional Framework",
-      "bound_core_task": "Real-time redemption validation",
-      "etom_process_ref": "1.4.2.1 Issue Bill"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-operate-bbe384"
     },
     {
-      "id": "TMF-OASF 3020",
+      "id": "dea:information-system-function-loyalty-tier-grace-period",
       "name": "loyalty.tier.grace_period",
       "description": "Auto-extension of grace periods based on hardship detection",
       "tags": [
@@ -232,11 +288,17 @@
         "tier",
         "hardship"
       ],
-      "source_taxonomy": "OASF Skill Taxonomy",
-      "bound_core_task": "Tier management and status optimization"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-tier-grace-period",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-design-pxydu3"
     },
     {
-      "id": "TMF-OASF 3021",
+      "id": "dea:information-system-function-loyalty-tier-fast-track",
       "name": "loyalty.tier.fast_track",
       "description": "Spend-threshold style challenges",
       "tags": [
@@ -244,11 +306,17 @@
         "tier",
         "challenge"
       ],
-      "source_taxonomy": "OASF Skill Taxonomy",
-      "bound_core_task": "Tier management and status optimization"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-tier-fast-track",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-design-pxydu3"
     },
     {
-      "id": "TMF-OASF 2046",
+      "id": "dea:information-system-function-loyalty-analytics-churn-scoring",
       "name": "analytics.predictive.churn_scoring",
       "description": "Predictive churn scoring using behavioural decay",
       "tags": [
@@ -256,13 +324,18 @@
         "churn",
         "ml"
       ],
-      "source_taxonomy": "OASF Skill Taxonomy",
-      "bound_core_task": "Churn risk intervention",
-      "bound_business_capability": "Customer Retention Management",
-      "etom_process_ref": "1.3.1.1 Analyze Customer"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-analytics-churn-scoring",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-build-nygvw7",
+      "bound_business_capability": "capabilities:capability-customer-management-f3n8wb"
     },
     {
-      "id": "TMF-OASF 2051",
+      "id": "dea:information-system-function-loyalty-campaign-winback-offer-selection",
       "name": "campaign.winback.offer_selection",
       "description": "Win-back offer selection calibrated to historical value",
       "tags": [
@@ -270,9 +343,14 @@
         "winback",
         "campaign"
       ],
-      "source_taxonomy": "OASF Skill Taxonomy",
-      "bound_core_task": "Churn risk intervention",
-      "etom_process_ref": "1.3.1.2 Manage Campaign"
+      "catalog_ref": {
+        "catalog": "dea-catalog-system-functions",
+        "pinned_version": "1.3",
+        "entity_id": "dea:information-system-function-loyalty-campaign-winback-offer-selection",
+        "lifecycle_status": "planned",
+        "role": "skill"
+      },
+      "bound_core_task": "processes:process-pr-build-nygvw7"
     }
   ]
 }

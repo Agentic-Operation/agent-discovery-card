@@ -17,10 +17,10 @@ paths:
             schema: {$ref: '../../schemas/agent-card.schema.json'}
       responses: {'201': {description: Registered}, '422': {description: Violations}}
     get:
-      summary: Search cards by skill id, taxonomy, autonomy level, impact radius, provider, status
+      summary: Search cards by skill id, owning catalog, autonomy level, impact radius, provider, status
       parameters:
         - {name: skill_id, in: query, schema: {type: string}}
-        - {name: source_taxonomy, in: query, schema: {type: string}}
+        - {name: catalog, in: query, schema: {type: string}, description: "Filter by the skill catalog_ref.catalog value (the owning OpenDEA catalog is the taxonomy authority)"}
         - {name: autonomy_level, in: query, schema: {type: string, enum: [L1, L2, L3, L4, L5]}}
         - {name: impactRadius, in: query, schema: {type: string, enum: [low, medium, high]}}
         - {name: provider, in: query, schema: {type: string}}

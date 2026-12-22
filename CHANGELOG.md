@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Changed
+
+- **AO-ATP-004 I-0 re-base** (owner decision 2026-12-21; governing mapping `AO-ATP-004-I0-rebase-mapping.md` v0.2.0 *Decided*): spec text, JSON schema, worked example, conformance-kit validators and docs now reference **OpenDEA entity ids with `catalog_ref` blocks only**. Highlights: `skills[].id` as `dea:information-system-function-*` ids + `catalog_ref` (the `source_taxonomy` field is retired), `bound_core_task` as BP `processes:*` refs, `component_relationship` + `executing_component_refs` (OP-5), `autonomy_assessment` aocl block (OP-3), `defaultDataContracts` with `format: opendea-information-model` (OP-4) and `integration_interface_ref` (IFI/ISS ids), guardrail-ref deontic constraints (`dea:guardrail-*`), ratified extension namespace `https://github.com/Agentic-Operation/.github/extensions/` (OP-1); the TMF-branded `provider.tmForumMemberId` field is retired. The `delta-vs-TMF445.md` annex is retired into `spec/annexes/MIGRATION-NOTE.md`; the cross-check manifest is extended to C1–C24 (catalog-reference joins enforced by the I-1 gate). Conformance-kit validators replaced with the canonical re-based versions from agent-conformance (+ `opendea_refs.py`), with the OP-5 `component_relationship` rename applied to `card_validate.py` (the canonical copy still carried the legacy field name — flagged as a follow-up erratum). **OP-6:** core-task → BP process assignments in the worked example mirror the Spec-443/Spec-444 PRs and are proposals for owner confirmation.
+
 ### Added
 
 - Trust-model alignment: README section mapping Spec-445 (Identity & Provenance) to the Agentic Operations Trust Model (CR-AO-ORG-003).
