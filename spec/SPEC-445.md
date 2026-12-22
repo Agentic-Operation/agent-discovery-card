@@ -23,7 +23,10 @@ production], `integrity_wrapper` [R; mandatory regulated] {signature_type, issue
 `autonomy_level` [M] L1–L5; `agency_class` [M] Agentic AI | Non-Agentic AI (≤L2); `intelligence_class`
 [R] (6-value vocab); `automation_role` [M] Worker | Planner | Orchestrator Agent; `mobility` [R]
 Static | Single-Environment | Cross-Environment; `oda_relationship` [M] Standalone | Agentified ODA
-Component | ODA-Adjacent (drives §6 conditional). All MUST match the Spec-443 profile.
+Component | ODA-Adjacent (drives §6 conditional). All MUST match the Spec-443 profile. Module-activeness
+rules (Reasoning & Decision-Making and Planning [M] active; Learning Module [M-cond] with justified
+absence) are defined in Spec-443 §3.1 and are not re-checked on the card — the card carries
+classification only (Phase 0 decision D1, agent-standard-docs#9).
 
 ## §3 Capabilities [M] — `capabilities`, `coordination`, `extensions`
 

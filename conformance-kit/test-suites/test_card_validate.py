@@ -61,3 +61,12 @@ def test_non_https_url_fails():
     doc["url"] = "http://agents.example.com"
     r = run(doc)
     assert r.returncode == 1
+
+
+def test_non_learning_agentic_card_passes():
+    # D1 (agent-standard-docs#9): Learning Module is [M-cond] in Spec-443 §3.1; the card carries
+    # classification only and must not re-impose the old mandatory-Learning rule.
+    doc = json.load(open(GOOD))
+    doc["classification"]["intelligence_class"] = "Utility-Based"
+    r = run(doc)
+    assert r.returncode == 0, r.stderr
