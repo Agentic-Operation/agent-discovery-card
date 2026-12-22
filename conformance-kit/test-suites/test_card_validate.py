@@ -51,9 +51,23 @@ def test_cross_env_without_env_instances_fails():
 
 def test_bad_skill_id_fails():
     doc = json.load(open(GOOD))
-    doc["skills"][0]["id"] = "TMF-OASF-3015"
+    doc["skills"][0]["id"] = "skill-3015"
     r = run(doc)
-    assert r.returncode == 1 and "bad id" in r.stderr
+    assert r.returncode == 1 and "not an OpenDEA entity id" in r.stderr
+
+
+def test_missing_catalog_ref_fails():
+    doc = json.load(open(GOOD))
+    del doc["skills"][0]["catalog_ref"]
+    r = run(doc)
+    assert r.returncode == 1 and "catalog_ref" in r.stderr
+
+
+def test_non_guardrail_deontic_token_fails():
+    doc = json.load(open(GOOD))
+    doc["deonticConstraints"]["embargoes"][0] = "auto_finalize_payment(ALL_AI)"
+    r = run(doc)
+    assert r.returncode == 1 and "not a guardrail ref" in r.stderr
 
 
 def test_non_https_url_fails():

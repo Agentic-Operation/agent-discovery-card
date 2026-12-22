@@ -4,11 +4,13 @@
 additive over the **A2A Agent Card v1.0** (every A2A-compliant card is a valid Spec-445 card), used for
 registry lookup, WoA discovery at `/.well-known/woa.json`, A2A invocation, and integrity verification.
 
-Spec-445 extensions over TM Forum **TMF445 v1.0.0** (alpha; delta in `spec/annexes/delta-vs-TMF44X.md`):
+Spec-445 extensions (marked **[EXT]**, tracked against the AO-ATP-004 I-0 mapping rows):
 `environment-instances` (per-environment instance registration), `modelGovernance` (bound model
 id/version/CID/risk class), topology reference in `coordination`, and a single canonical skillDiscovery URI.
 
-- **Status:** Draft — `spec/SPEC-445.md` v1.0.0-alpha merged on `main` (PRs #1–#3); comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs). **License:** Apache-2.0
+- **Status:** Draft — `spec/SPEC-445.md` v1.0.0-alpha merged on `main` (PRs #1–#3), re-based per
+  AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
+  provenance note in `spec/annexes/MIGRATION-NOTE.md`. **License:** Apache-2.0
 
 ## The triad (sibling repos)
 
@@ -19,17 +21,17 @@ id/version/CID/risk class), topology reference in `coordination`, and a single c
 | **Source** (this repo) | Spec-445 | `Agentic-Operation/agent-discovery-card` |
 
 Join keys across the triad: identity fields (`id`, `uuid`, `version`, `provider`, CID, `integrity_wrapper`),
-`skills[].id` string equality (`TMF-OASF <n>` / `TMF-GB1033 F-xxxx`), bidirectional companion pointers —
+skill ids (OpenDEA entity ids + `catalog_ref` blocks), bidirectional companion pointers —
 see the [triad overview](https://github.com/Agentic-Operation/agent-standard-docs/blob/main/communication/00-triad-overview.md) in agent-standard-docs.
 
 ## Repository map
 
 | Directory | Purpose |
 |---|---|
-| `spec/` | Normative Spec-445 text + annexes (JSON Schema annex, cross-check manifest, self-check) |
+| `spec/` | Normative Spec-445 text + annexes (migration note, cross-check manifest C1–C24, self-check) |
 | `schemas/agent-card.schema.json` | Normative card schema (additive over A2A) + valid/invalid test vectors |
 | `examples/loyalty-agent/` | Worked example `card.json` incl. environment instances |
-| `conformance-kit/` | JSON Schema validator, Annex-C cross-check, CI templates, runtime integrity check |
+| `conformance-kit/` | Validators (I-0 re-based: `opendea_refs.py` + OpenDEA-only gates), test suites, CI templates, runtime integrity check |
 | `api/openapi/` | **Agent Card Registry API** — register/get/search cards, WoA resolution, integrity verify, env-instance registration |
 | `tools/cli/` | `spec445 validate/register/verify` CLI |
 | `integrations/` | WoA/HAIDIP discovery, A2A JSON-RPC handler, registry backend, Sigstore verify |
@@ -61,5 +63,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Branch convention `vibe/<slug>-5a1ad6`, 
 | Rollout controller | [agent-rollout-controller](https://github.com/Agentic-Operation/agent-rollout-controller) |
 | Orchestrator (swarm/hierarchy) | [agent-orchestrator](https://github.com/Agentic-Operation/agent-orchestrator) |
 | Tool & MCP manager | [tool-mcp-manager](https://github.com/Agentic-Operation/tool-mcp-manager) |
-| Conformance kit (validators, cross-check C1–C20, stage-3 check) | [agent-conformance](https://github.com/Agentic-Operation/agent-conformance) |
+| Conformance kit (validators, cross-check C1–C24, stage-3 check) | [agent-conformance](https://github.com/Agentic-Operation/agent-conformance) |
 | Published docs / comms pack (canonical) | [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs) |
