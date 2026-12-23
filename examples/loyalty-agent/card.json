@@ -76,42 +76,15 @@
         "environments": [
           {
             "environment": "dev",
-            "instance_id": "lma-dev-5c1a2b",
-            "deploymentStatus": "approved",
-            "deployed_version": "1.0.0-stable",
-            "artifact_cid": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-            "card_cid": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-            "url": "https://agents-dev.example.com",
-            "health": "healthy",
-            "last_check": "2026-11-25T00:00:00Z",
-            "rollout_state": "active",
-            "autonomyCaseRef": "https://grc.example.com/autonomy-cases/loyalty-management-agent-v1/dev"
+            "status": "planned"
           },
           {
             "environment": "stage",
-            "instance_id": "lma-stage-2b8e41",
-            "deploymentStatus": "approved",
-            "deployed_version": "1.0.0-stable",
-            "artifact_cid": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "card_cid": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-            "url": "https://agents-stage.example.com",
-            "health": "healthy",
-            "last_check": "2026-11-25T00:00:00Z",
-            "rollout_state": "active",
-            "autonomyCaseRef": "https://grc.example.com/autonomy-cases/loyalty-management-agent-v1/stage"
+            "status": "planned"
           },
           {
             "environment": "prod",
-            "instance_id": "lma-prod-7f3c9d",
-            "deploymentStatus": "approved",
-            "deployed_version": "1.0.0-stable",
-            "artifact_cid": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-            "card_cid": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-            "url": "https://agents.example.com",
-            "health": "healthy",
-            "last_check": "2026-11-25T00:00:00Z",
-            "rollout_state": "canary",
-            "autonomyCaseRef": "https://grc.example.com/autonomy-cases/loyalty-management-agent-v1/prod"
+            "status": "planned"
           }
         ]
       }
@@ -236,7 +209,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-loyalty-lifecycle-enrolment",
         "lifecycle_status": "planned",
         "role": "skill"
@@ -255,7 +228,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-loyalty-lifecycle-tier-progression",
         "lifecycle_status": "planned",
         "role": "skill"
@@ -272,7 +245,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-customer-relationship-management-crm-system-customer-service-marketing-execute-entitlement-validation-on-case",
         "lifecycle_status": "planned",
         "role": "skill"
@@ -290,7 +263,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-loyalty-tier-grace-period",
         "lifecycle_status": "planned",
         "role": "skill"
@@ -308,7 +281,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-loyalty-tier-fast-track",
         "lifecycle_status": "planned",
         "role": "skill"
@@ -326,7 +299,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-loyalty-analytics-churn-scoring",
         "lifecycle_status": "planned",
         "role": "skill"
@@ -345,7 +318,7 @@
       ],
       "catalog_ref": {
         "catalog": "dea-catalog-system-functions",
-        "pinned_version": "1.3",
+        "pinned_version": "1.4",
         "entity_id": "dea:information-system-function-loyalty-campaign-winback-offer-selection",
         "lifecycle_status": "planned",
         "role": "skill"

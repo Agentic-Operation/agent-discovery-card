@@ -16,7 +16,8 @@ blocks are defined in `conformance-kit/validators/opendea_refs.py` (AO-ATP-004 I
 - C17: `autonomyCaseRef` present at L3+, matches profile §10.4 and bootstrap post_bootstrap artifact.
 - C18: `spec443_profile_ref` / `spec444_bootstrap_ref` bidirectional.
 - C19 [EXT]: `modelGovernance` models ≡ bootstrap `model_bindings` ≡ profile §3.1/§9.2.
-- C20 [EXT]: `environment-instances` environments ≡ bootstrap `environments[]` ≡ profile §10.1a.
+- C20 [EXT]: `environment-instances` environment names ≡ bootstrap `environments[]` ≡ profile §10.1a; `status: planned` carries no instance claims, while `status: deployed` requires the runtime evidence fields defined in Spec-445 E1.
+- C25: for each shared skill id, `catalog_ref` (`catalog`, `pinned_version`, `entity_id`, `lifecycle_status`, `role`) is identical across profile, bootstrap and card.
 - C21–C24: every OpenDEA reference in the card (skill ids, bound core tasks, capability refs,
   component refs, interface refs, information-model refs, guardrail refs, `autonomy_assessment`,
   `catalog_ref` blocks) resolves in the pinned catalog clone set, with no retired/deprecated

@@ -101,17 +101,28 @@ Controlled vocabularies as in §1–§9; all URLs https; uuid v4; semver.
 
 ### E1 environment-instances — URI `https://github.com/Agentic-Operation/.github/extensions/environment-instances/v1`
 
+This extension distinguishes **planned environment targets** from **deployed runtime instances**. An
+environment name alone is not evidence that an instance exists or has been deployed.
+
+A planning-only entry has `environment` and `status: planned` only:
+
 ```json
 {"uri": "https://github.com/Agentic-Operation/.github/extensions/environment-instances/v1", "required": false,
  "params": {"environments": [
-   {"environment": "prod", "instance_id": "lma-prod-7f3c9d", "deploymentStatus": "approved",
-    "deployed_version": "1.0.0-stable", "artifact_cid": "sha256:...", "card_cid": "sha256:...",
-    "url": "https://agents.example.com", "health": "healthy", "last_check": "2026-11-25T00:00:00Z",
-    "rollout_state": "active", "autonomyCaseRef": "https://grc.example.com/.../prod"}]}}
+   {"environment": "dev", "status": "planned"},
+   {"environment": "stage", "status": "planned"},
+   {"environment": "prod", "status": "planned"}]}}
 ```
 
+A `status: deployed` entry MUST additionally carry `instance_id`, `deployed_version`,
+`artifact_cid`, `card_cid`, `url`, `health`, `last_check`, `rollout_state`, and
+`autonomyCaseRef`. Those fields are deployment evidence and MUST NOT be populated from examples,
+plans, environment configuration, or assumptions. The top-level `deploymentStatus` is the card
+artifact's lifecycle status (§9); it is not a declaration that a runtime instance is deployed.
+
 [M-cond: mobility ≠ Static] Environment names MUST match bootstrap `environments[]` and profile §10.1a
-(C20). Mirrors the Spec-444 §6.3 inventory record from the discovery side.
+(C20). The extension mirrors Spec-444 environment declarations, but a planned entry does not create
+or imply an inventory record.
 
 ### E2 modelGovernance — URI `https://github.com/Agentic-Operation/.github/extensions/model-governance/v1`
 
