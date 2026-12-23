@@ -135,6 +135,31 @@
               "autonomyCaseRef"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "planned"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "instance_id": false,
+              "deployed_version": false,
+              "artifact_cid": false,
+              "card_cid": false,
+              "url": false,
+              "health": false,
+              "last_check": false,
+              "rollout_state": false,
+              "autonomyCaseRef": false
+            }
+          }
         }
       ],
       "additionalProperties": false
