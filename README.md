@@ -1,4 +1,5 @@
 # AI Agent Discovery Card: Spec-445
+
 ## The AI Agent Card
 
 **Spec-445** is the *source/discover* contract of the agent triad: a machine-readable JSON **Agent Card**,
@@ -12,6 +13,11 @@ id/version/CID/risk class), topology reference in `coordination`, and a single c
 - **Status:** Draft — `spec/SPEC-445.md` v1.0.0-alpha merged on `main` (PRs #1–#3), re-based per
   AO-ATP-004 I-0 (2026-12-21): OpenDEA references only. Comms pack canonical in [agent-standard-docs](https://github.com/Agentic-Operation/agent-standard-docs);
   provenance note in `spec/annexes/MIGRATION-NOTE.md`. **License:** Apache-2.0
+
+Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
+identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
+this specification defines its artifact. AI involvement does not by itself
+imply agentic behavior, autonomy, authorization, or permission to act.
 
 ## The triad (sibling repos)
 
