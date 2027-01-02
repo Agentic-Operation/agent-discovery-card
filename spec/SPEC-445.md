@@ -28,14 +28,12 @@ production], `integrity_wrapper` [R; mandatory regulated] {signature_type, issue
 
 ## §2 Classification [M] — `classification` object
 
-`autonomy_level` [M] L1–L5 (label retained); `autonomy_assessment` [R] — aocl assessment block
-(`aocl_level`, `vectors {goal_decisioning, data_veracity, feedback_intelligence}`, `interaction_model`
-∈ HITL/HOTL/HOOTL, `assessment_ref`, `catalog_ref`) per OP-3; `agency_class` [M] Agentic AI |
+`autonomy_level` [M] L1–L5 per the canonical AI Agent Autonomy Model; `interaction_model` [M] HITL for L1–L3, HOTL for L4, HOOTL for L5. AOCL data, if published, is a separate optional `aocl_assessment` and does not assign autonomy. `agency_class` [M] Agentic AI |
 Non-Agentic AI (≤L2); `intelligence_class` [R] (6-value vocab); `automation_role` [M] Worker |
 Planner | Orchestrator Agent; `mobility` [R] Static | Single-Environment | Cross-Environment;
 `component_relationship` [M] ∈ standalone | component-hosted | component-adjacent (OP-5; drives the
 §6 conditional) + `executing_component_refs` [R] (`dea:information-system-component-*` ids).
-All MUST match the Spec-443 profile.
+All MUST match the Spec-443 profile. The Card reports the profile's declared autonomy level and interaction model; it does not expand the mandate.
 
 ## §3 Capabilities [M] — `capabilities`, `coordination`, `extensions`
 

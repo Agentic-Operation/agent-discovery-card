@@ -15,7 +15,7 @@ id/version/CID/risk class), topology reference in `coordination`, and a single c
   provenance note in `spec/annexes/MIGRATION-NOTE.md`. **License:** Apache-2.0
 
 Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
-identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
+identifier `ES:CONCEPT:ai-agent`. Autonomy levels follow the [AI Agent Autonomy Model](https://github.com/Enterprise-Semantics/ai-agent/blob/main/docs/autonomy-model.md). AOCL is separate. The definition describes the agent entity;
 this specification defines its artifact. AI involvement does not by itself
 imply agentic behavior, autonomy, authorization, or permission to act.
 
