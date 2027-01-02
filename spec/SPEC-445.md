@@ -13,8 +13,6 @@ A card is the machine-readable discovery/interaction contract: identity, classif
 skills, data contracts, security, companion refs, lifecycle — published at
 `/.well-known/woa.json` (media type `application/woa+json`) for Web-of-Agents discovery.
 
-
-
 Canonical concept: [AI Agent](https://github.com/Enterprise-Semantics/ai-agent),
 identifier `ES:CONCEPT:ai-agent`. The definition describes the agent entity;
 this specification defines its artifact. AI involvement does not by itself
