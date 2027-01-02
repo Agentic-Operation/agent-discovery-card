@@ -278,7 +278,8 @@
         "autonomy_level",
         "agency_class",
         "automation_role",
-        "component_relationship"
+        "component_relationship",
+        "interaction_model"
       ],
       "properties": {
         "autonomy_level": {
@@ -290,11 +291,53 @@
             "L5"
           ]
         },
-        "autonomy_assessment": {
+        "agency_class": {
+          "enum": [
+            "Agentic AI",
+            "Non-Agentic AI"
+          ]
+        },
+        "intelligence_class": {
+          "enum": [
+            "Simple Reflex",
+            "Model-Based Reflex",
+            "Goal-Based",
+            "Utility-Based",
+            "Learning",
+            "Utility-Based Learning"
+          ]
+        },
+        "automation_role": {
+          "enum": [
+            "Worker Agent",
+            "Planner Agent",
+            "Orchestrator Agent"
+          ]
+        },
+        "mobility": {
+          "enum": [
+            "Static",
+            "Single-Environment",
+            "Cross-Environment"
+          ]
+        },
+        "component_relationship": {
+          "enum": [
+            "standalone",
+            "component-hosted",
+            "component-adjacent"
+          ]
+        },
+        "executing_component_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opendea_id"
+          }
+        },
+        "aocl_assessment": {
           "type": "object",
           "required": [
             "aocl_level",
-            "interaction_model",
             "assessment_ref",
             "catalog_ref"
           ],
@@ -340,13 +383,6 @@
                 }
               }
             },
-            "interaction_model": {
-              "enum": [
-                "HITL",
-                "HOTL",
-                "HOOTL"
-              ]
-            },
             "assessment_ref": {
               "type": "string",
               "format": "uri"
@@ -356,48 +392,12 @@
             }
           }
         },
-        "agency_class": {
+        "interaction_model": {
           "enum": [
-            "Agentic AI",
-            "Non-Agentic AI"
+            "HITL",
+            "HOTL",
+            "HOOTL"
           ]
-        },
-        "intelligence_class": {
-          "enum": [
-            "Simple Reflex",
-            "Model-Based Reflex",
-            "Goal-Based",
-            "Utility-Based",
-            "Learning",
-            "Utility-Based Learning"
-          ]
-        },
-        "automation_role": {
-          "enum": [
-            "Worker Agent",
-            "Planner Agent",
-            "Orchestrator Agent"
-          ]
-        },
-        "mobility": {
-          "enum": [
-            "Static",
-            "Single-Environment",
-            "Cross-Environment"
-          ]
-        },
-        "component_relationship": {
-          "enum": [
-            "standalone",
-            "component-hosted",
-            "component-adjacent"
-          ]
-        },
-        "executing_component_refs": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/opendea_id"
-          }
         }
       }
     },

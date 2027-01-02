@@ -1,7 +1,7 @@
 {
   "id": "loyalty-management-agent-v1-card",
   "name": "Loyalty Management Agent",
-  "description": "A Consultant-level (L3) Agentic AI that operates as a predictive relationship manager for loyalty-program members.",
+  "description": "A Bounded Delegation (L3) Agentic AI that operates as a predictive relationship manager for loyalty-program members.",
   "version": "1.0.0-stable",
   "uuid": "9e3b2f5d-4a8c-4f6e-8b1d-7c9a2e5f3b6d",
   "url": "https://agents.example.com",
@@ -20,14 +20,21 @@
   "documentationUrl": "https://example.com/docs/loyalty-management-agent",
   "classification": {
     "autonomy_level": "L3",
-    "autonomy_assessment": {
+    "agency_class": "Agentic AI",
+    "intelligence_class": "Utility-Based Learning",
+    "automation_role": "Worker Agent",
+    "mobility": "Cross-Environment",
+    "component_relationship": "component-adjacent",
+    "executing_component_refs": [
+      "dea:information-system-component-customer-relationship-management-crm-system"
+    ],
+    "aocl_assessment": {
       "aocl_level": "L3",
       "vectors": {
         "goal_decisioning": "L3",
         "data_veracity": "L3",
         "feedback_intelligence": "L2"
       },
-      "interaction_model": "HOTL",
       "assessment_ref": "https://grc.example.com/aocl/assessments/loyalty-management-agent-v1",
       "catalog_ref": {
         "catalog": "aocl",
@@ -37,14 +44,7 @@
         "role": "assessment"
       }
     },
-    "agency_class": "Agentic AI",
-    "intelligence_class": "Utility-Based Learning",
-    "automation_role": "Worker Agent",
-    "mobility": "Cross-Environment",
-    "component_relationship": "component-adjacent",
-    "executing_component_refs": [
-      "dea:information-system-component-customer-relationship-management-crm-system"
-    ]
+    "interaction_model": "HITL"
   },
   "capabilities": {
     "streaming": true,
